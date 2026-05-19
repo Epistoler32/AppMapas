@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "444535600703",
+    "firebase_url": "https://taller-3-movil-e5b17-default-rtdb.firebaseio.com",
+    "project_id": "taller-3-movil-e5b17",
+    "storage_bucket": "taller-3-movil-e5b17.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444535600703:android:68a83859022256c45a6a8a",
+        "android_client_info": {
+          "package_name": "com.example.taller3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTAMEWx_HEgaT4e5Kz5KAhKBcezn4F-bA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444535600703:android:16138d39ecdcff675a6a8a",
+        "android_client_info": {
+          "package_name": "com.example.taller3_nicolas_diazgranados"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTAMEWx_HEgaT4e5Kz5KAhKBcezn4F-bA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
