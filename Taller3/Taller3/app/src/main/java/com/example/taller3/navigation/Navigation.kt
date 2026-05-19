@@ -2,6 +2,7 @@ package com.example.taller3.navigation
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.compose.NavHost
@@ -18,21 +19,17 @@ enum class Screens{
 }
 
 @RequiresApi(Build.VERSION_CODES.S)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Navigation(pendingTrackedEmail: String? = null) {
     val navController = rememberNavController()
 
-    // React to a tracking request that arrives from a notification tap
-    // (pendingTrackedEmail changes from null → email once Firebase resolves it).
-    // Only navigate here if the user is already authenticated; otherwise Login
-    // will handle the redirect after sign-in.
+
     LaunchedEffect(pendingTrackedEmail) {
         if (pendingTrackedEmail != null &&
             FirebaseAuth.getInstance().currentUser != null
         ) {
             navController.navigate("${Screens.Map.name}/$pendingTrackedEmail") {
-                // Remove any existing Map/tracking instances from the back-stack
-                // so the user doesn't end up with duplicates.
                 popUpTo(Screens.Map.name) { inclusive = true }
                 launchSingleTop = true
             }

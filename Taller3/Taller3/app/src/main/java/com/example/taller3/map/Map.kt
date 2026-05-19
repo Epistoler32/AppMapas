@@ -274,7 +274,7 @@ fun Map(navController: NavHostController, trackedEmail: String? = null) {
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Blue)
                     ) {
-                        Text("Log out")
+                        Text("Cerrar sesion")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Cyan

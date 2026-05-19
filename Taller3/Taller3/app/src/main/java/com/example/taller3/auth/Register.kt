@@ -1,15 +1,22 @@
 package com.example.taller3.auth
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -33,15 +40,30 @@ fun Register(navController: NavHostController, model: RegisterViewModel = viewMo
 ) {
     val state by model.registerState.collectAsState()
     val context = LocalContext.current
-    Column(
-        modifier = Modifier.fillMaxSize().padding(10.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        contentAlignment = Alignment.Center
     ) {
-        TextField(
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "Crea tu cuenta",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+        OutlinedTextField(
             value = state.nombre,
             onValueChange = { model.updateName(it) },
-            label = { Text("First Name") },
+            label = { Text("Nombre") },
             modifier = Modifier.fillMaxWidth(),
             isError = state.nombreError.isNotEmpty(),
             supportingText = {
@@ -50,10 +72,10 @@ fun Register(navController: NavHostController, model: RegisterViewModel = viewMo
                 }
             }
         )
-        TextField(
+        OutlinedTextField(
             value = state.apellido,
             onValueChange = { model.updateLastName(it) },
-            label = { Text("Last Name") },
+            label = { Text("Apellido") },
             modifier = Modifier.fillMaxWidth(),
             isError = state.apellidoError.isNotEmpty(),
             supportingText = {
@@ -62,10 +84,10 @@ fun Register(navController: NavHostController, model: RegisterViewModel = viewMo
                 }
             }
         )
-        TextField(
+        OutlinedTextField(
             value = state.email,
             onValueChange = { model.updateEmail(it) },
-            label = { Text("Email") },
+            label = { Text("Correo") },
             modifier = Modifier.fillMaxWidth(),
             isError = state.emailError.isNotEmpty(),
             supportingText = {
@@ -74,10 +96,10 @@ fun Register(navController: NavHostController, model: RegisterViewModel = viewMo
                 }
             }
         )
-        TextField(
+        OutlinedTextField(
             value = state.password,
             onValueChange = { model.updatePassword(it)},
-            label = { Text("Password") },
+            label = { Text("Contrasena") },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password
@@ -90,12 +112,13 @@ fun Register(navController: NavHostController, model: RegisterViewModel = viewMo
                 }
             }
         )
-        TextField(
+        OutlinedTextField(
             value = state.identificacion,
             onValueChange = { model.updateIdentificacion(it) },
-            label = { Text("Identification Number") },
+            label = { Text("Numero de identificacion") },
             modifier = Modifier.fillMaxWidth()
         )
+        Spacer(modifier = Modifier.height(4.dp))
         Button(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
             onClick = {
@@ -151,7 +174,7 @@ fun Register(navController: NavHostController, model: RegisterViewModel = viewMo
                         } else {
                             Toast.makeText(
                                 context,
-                                "Error: ${task.exception?.message}",
+                                "Error al registrar usuario: ${task.exception?.message}",
                                 Toast.LENGTH_LONG
                             ).show()
                         }
@@ -159,19 +182,22 @@ fun Register(navController: NavHostController, model: RegisterViewModel = viewMo
                 }
             }
         ) {
-            Text("Register")
+            Text("Registrarse")
+        }
+
+            }
         }
     }
 }
 fun validateRegisterForm(model: RegisterViewModel, state: RegisterState): Boolean {
     var isValid = true
     if (state.nombre.isEmpty()) {
-        model.updateNameError("Name is empty"); isValid = false } else { model.updateNameError("") }
+        model.updateNameError("El nombre esta vacio"); isValid = false } else { model.updateNameError("") }
     if (state.apellido.isEmpty()) {
-        model.updateLastError("Last name is empty"); isValid = false } else { model.updateLastError("") }
+        model.updateLastError("El apellido esta vacio"); isValid = false } else { model.updateLastError("") }
     if (!validEmailAddress(state.email)) {
-        model.updateEmailError("Not a valid address"); isValid = false } else { model.updateEmailError("") }
+        model.updateEmailError("Correo no valido"); isValid = false } else { model.updateEmailError("") }
     if (state.password.length < 6) {
-        model.updatePassError("Password must be 6+ chars"); isValid = false } else { model.updatePassError("") }
+        model.updatePassError("La contrasena debe tener 6 o mas caracteres"); isValid = false } else { model.updatePassError("") }
     return isValid
 }

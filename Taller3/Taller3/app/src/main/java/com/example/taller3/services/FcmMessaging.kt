@@ -82,7 +82,7 @@ class FcmMessaging : FirebaseMessagingService() {
         if (existingChannel == null) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "FCM Notifications",
+                "Notificaciones FCM",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description = "Canal para notificaciones FCM"

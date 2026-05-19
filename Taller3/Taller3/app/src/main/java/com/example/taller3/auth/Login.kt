@@ -1,15 +1,22 @@
 package com.example.taller3.auth
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -56,18 +63,27 @@ fun Login(
         }
     }
 
-    Column(
-
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(10.dp),
-
-        verticalArrangement = Arrangement.Center,
-
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(16.dp),
+        contentAlignment = Alignment.Center
     ) {
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "Bienvenido de nuevo",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
 
-        TextField(
+                OutlinedTextField(
 
             value = user.email,
 
@@ -76,7 +92,7 @@ fun Login(
             },
 
             label = {
-                Text("Email")
+                Text("Correo")
             },
 
             modifier = Modifier.fillMaxWidth(),
@@ -92,7 +108,7 @@ fun Login(
             }
         )
 
-        TextField(
+        OutlinedTextField(
 
             value = user.password,
 
@@ -101,7 +117,7 @@ fun Login(
             },
 
             label = {
-                Text("Password")
+                Text("Contrasena")
             },
 
             modifier = Modifier.fillMaxWidth(),
@@ -124,8 +140,9 @@ fun Login(
             }
         )
 
-        Button(
+        Spacer(modifier = Modifier.height(4.dp))
 
+        Button(
             modifier = Modifier.fillMaxWidth(),
 
             onClick = {
@@ -182,7 +199,7 @@ fun Login(
                                 )
                                 .apply()
 
-                            // If we arrived from a notification, open the tracking map.
+
                             val destination = if (pendingTrackedEmail != null)
                                 "${Screens.Map.name}/$pendingTrackedEmail"
                             else
@@ -196,7 +213,7 @@ fun Login(
 
                             Toast.makeText(
                                 context,
-                                "Login error: ${task.exception?.message}",
+                                "Error al iniciar sesion: ${task.exception?.message}",
                                 Toast.LENGTH_LONG
                             ).show()
                         }
@@ -205,7 +222,7 @@ fun Login(
             }
         ) {
 
-            Text("Login")
+            Text("Iniciar sesion")
         }
 
         Button(
@@ -220,8 +237,10 @@ fun Login(
             modifier = Modifier.fillMaxWidth()
 
         ) {
+            Text("Crear cuenta")
+        }
 
-            Text("Register")
+            }
         }
     }
 }
@@ -235,7 +254,7 @@ fun validateForm(
     if (email.isEmpty()) {
 
         model.updateEmailError(
-            "Email is empty"
+            "El correo esta vacio"
         )
 
         return false
@@ -248,7 +267,7 @@ fun validateForm(
     if (!validEmailAddress(email)) {
 
         model.updateEmailError(
-            "Not a valid address"
+            "Correo no valido"
         )
 
         return false
@@ -261,7 +280,7 @@ fun validateForm(
     if (password.isEmpty()) {
 
         model.updatePassError(
-            "Password is empty"
+            "La contrasena esta vacia"
         )
 
         return false
@@ -274,7 +293,7 @@ fun validateForm(
     if (password.length < 6) {
 
         model.updatePassError(
-            "Password is too short"
+            "La contrasena es demasiado corta"
         )
 
         return false
