@@ -30,7 +30,8 @@ import com.google.firebase.messaging.FirebaseMessaging
 @Composable
 fun Login(
     navController: NavHostController,
-    model: LoginViewModel = viewModel()
+    model: LoginViewModel = viewModel(),
+    pendingTrackedEmail: String? = null
 ) {
 
     val auth = FirebaseAuth.getInstance()
@@ -44,12 +45,13 @@ fun Login(
         val currentUser = auth.currentUser
 
         if (currentUser != null) {
-            navController.navigate(
+            val destination = if (pendingTrackedEmail != null)
+                "${Screens.Map.name}/$pendingTrackedEmail"
+            else
                 Screens.Map.name
-            ) {
-                popUpTo(Screens.login.name) {
-                    inclusive = true
-                }
+
+            navController.navigate(destination) {
+                popUpTo(Screens.login.name) { inclusive = true }
             }
         }
     }
@@ -180,15 +182,14 @@ fun Login(
                                 )
                                 .apply()
 
-                            navController.navigate(
+                            // If we arrived from a notification, open the tracking map.
+                            val destination = if (pendingTrackedEmail != null)
+                                "${Screens.Map.name}/$pendingTrackedEmail"
+                            else
                                 Screens.Map.name
-                            ) {
 
-                                popUpTo(
-                                    Screens.login.name
-                                ) {
-                                    inclusive = true
-                                }
+                            navController.navigate(destination) {
+                                popUpTo(Screens.login.name) { inclusive = true }
                             }
 
                         } else {
