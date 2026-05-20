@@ -35,28 +35,17 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.messaging.FirebaseMessaging
 
 @Composable
-fun Login(
-    navController: NavHostController,
-    model: LoginViewModel = viewModel(),
-    pendingTrackedEmail: String? = null
-) {
-
+fun Login(navController: NavHostController, model: LoginViewModel = viewModel(), pendingTrackedEmail: String? = null) {
     val auth = FirebaseAuth.getInstance()
-
     val user by model.loginState.collectAsState()
-
     val context = LocalContext.current
-
     LaunchedEffect(Unit) {
-
         val currentUser = auth.currentUser
-
         if (currentUser != null) {
             val destination = if (pendingTrackedEmail != null)
                 "${Screens.Map.name}/$pendingTrackedEmail"
             else
                 Screens.Map.name
-
             navController.navigate(destination) {
                 popUpTo(Screens.login.name) { inclusive = true }
             }
@@ -64,17 +53,12 @@ fun Login(
     }
 
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = Modifier.fillMaxSize().padding(16.dp),
         contentAlignment = Alignment.Center
     ) {
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp)
-                    .verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().padding(20.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
@@ -82,160 +66,80 @@ fun Login(
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
-
                 OutlinedTextField(
-
             value = user.email,
-
             onValueChange = {
                 model.updateEmail(it)
             },
-
-            label = {
-                Text("Correo")
-            },
-
+            label = { Text("Correo") },
             modifier = Modifier.fillMaxWidth(),
-
             isError = user.emailError.isNotEmpty(),
-
             supportingText = {
-
                 if (user.emailError.isNotEmpty()) {
-
                     Text(user.emailError)
                 }
             }
         )
-
         OutlinedTextField(
-
             value = user.password,
-
-            onValueChange = {
-                model.updatePassword(it)
-            },
-
-            label = {
-                Text("Contrasena")
-            },
-
+            onValueChange = { model.updatePassword(it) },
+            label = { Text("Contrasena") },
             modifier = Modifier.fillMaxWidth(),
-
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Password
-            ),
-
-            visualTransformation =
-                PasswordVisualTransformation(),
-
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            visualTransformation = PasswordVisualTransformation(),
             isError = user.passwordError.isNotEmpty(),
-
             supportingText = {
-
                 if (user.passwordError.isNotEmpty()) {
-
                     Text(user.passwordError)
                 }
             }
         )
-
         Spacer(modifier = Modifier.height(4.dp))
-
         Button(
             modifier = Modifier.fillMaxWidth(),
 
             onClick = {
-
-                if (
-                    validateForm(
-                        model,
-                        user.email,
-                        user.password
-                    )
-                ) {
-
+                if (validateForm(model, user.email, user.password)) {
                     auth.signInWithEmailAndPassword(
                         user.email,
                         user.password
                     ).addOnCompleteListener { task ->
-
                         if (task.isSuccessful) {
-
-                            val firebaseUser =
-                                FirebaseAuth
-                                    .getInstance()
-                                    .currentUser
-
+                            val firebaseUser = FirebaseAuth.getInstance().currentUser
                             val uid = firebaseUser?.uid
-
-                            FirebaseMessaging.getInstance()
-                                .token
-                                .addOnSuccessListener { token ->
-
-                                    val db =
-                                        FirebaseDatabase
-                                            .getInstance()
-
-                                    db.getReference(
-                                        "usuarios/$uid/fcmToken"
-                                    ).setValue(token)
+                            FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+                                    val db = FirebaseDatabase.getInstance()
+                                    db.getReference("usuarios/$uid/fcmToken").setValue(token)
                                 }
-
-                            val prefs =
-                                context.getSharedPreferences(
-                                    "auth",
-                                    0
-                                )
-
-                            prefs.edit()
-                                .putString(
+                            val prefs = context.getSharedPreferences("auth", 0)
+                            prefs.edit().putString(
                                     "email",
                                     user.email
-                                )
-                                .putString(
+                                ).putString(
                                     "password",
                                     user.password
-                                )
-                                .apply()
-
-
+                                ).apply()
                             val destination = if (pendingTrackedEmail != null)
                                 "${Screens.Map.name}/$pendingTrackedEmail"
                             else
                                 Screens.Map.name
-
                             navController.navigate(destination) {
                                 popUpTo(Screens.login.name) { inclusive = true }
                             }
-
                         } else {
-
-                            Toast.makeText(
-                                context,
-                                "Error al iniciar sesion: ${task.exception?.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            Toast.makeText(context, "Error al iniciar sesion: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                         }
                     }
                 }
             }
         ) {
-
             Text("Iniciar sesion")
         }
-
         Button(
-
             onClick = {
-
-                navController.navigate(
-                    Screens.register.name
-                )
+                navController.navigate(Screens.register.name)
             },
-
             modifier = Modifier.fillMaxWidth()
-
         ) {
             Text("Crear cuenta")
         }
@@ -244,74 +148,35 @@ fun Login(
         }
     }
 }
-
-fun validateForm(
-    model: LoginViewModel,
-    email: String,
-    password: String
-): Boolean {
-
+fun validateForm(model: LoginViewModel, email: String, password: String): Boolean {
     if (email.isEmpty()) {
-
-        model.updateEmailError(
-            "El correo esta vacio"
-        )
-
+        model.updateEmailError("El correo esta vacio")
         return false
-
     } else {
-
         model.updateEmailError("")
     }
-
     if (!validEmailAddress(email)) {
-
-        model.updateEmailError(
-            "Correo no valido"
-        )
-
+        model.updateEmailError("Correo no valido")
         return false
-
     } else {
-
         model.updateEmailError("")
     }
-
     if (password.isEmpty()) {
-
-        model.updatePassError(
-            "La contrasena esta vacia"
-        )
-
+        model.updatePassError("La contrasena esta vacia")
         return false
-
     } else {
-
         model.updatePassError("")
     }
-
     if (password.length < 6) {
-
-        model.updatePassError(
-            "La contrasena es demasiado corta"
-        )
-
+        model.updatePassError("La contrasena es demasiado corta")
         return false
-
     } else {
-
         model.updatePassError("")
     }
-
     return true
 }
-
 fun validEmailAddress(email: String): Boolean {
 
-    val regex =
-        "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$"
-
-    return email.matches(
-        regex.toRegex()
-    )
+    val regex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$"
+    return email.matches(regex.toRegex())
 }
